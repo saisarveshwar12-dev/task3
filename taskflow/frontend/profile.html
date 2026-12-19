@@ -1,0 +1,80 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="UTF-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1.0">
+  <title>Profile — TaskFlow</title>
+  <link rel="stylesheet" href="/css/styles.css">
+</head>
+<body>
+  <div class="app-shell" id="app-shell">
+    <main class="content-wrapper" id="page-content">
+      <div style="max-width:740px;margin:0 auto;display:flex;flex-direction:column;gap:20px;">
+        <div class="card">
+          <div class="flex items-center gap-4 mb-4">
+            <div id="profile-avatar-preview"></div>
+            <div>
+              <h2 id="profile-display-name" style="font-size:1.3rem;">Loading...</h2>
+              <p class="text-sm text-muted" id="profile-display-meta"></p>
+            </div>
+          </div>
+
+          <form id="profile-form">
+            <div class="form-row">
+              <div class="form-group">
+                <label class="form-label" for="pf-name">Full Name</label>
+                <input class="form-control" id="pf-name" required>
+              </div>
+              <div class="form-group">
+                <label class="form-label" for="pf-username">Username</label>
+                <input class="form-control" id="pf-username" required>
+              </div>
+            </div>
+            <div class="form-row">
+              <div class="form-group">
+                <label class="form-label" for="pf-email">Email</label>
+                <input class="form-control" id="pf-email" disabled>
+              </div>
+              <div class="form-group">
+                <label class="form-label" for="pf-job">Job Title</label>
+                <input class="form-control" id="pf-job">
+              </div>
+            </div>
+            <div class="form-group">
+              <label class="form-label" for="pf-bio">Bio</label>
+              <textarea class="form-control" id="pf-bio" placeholder="Tell your team a little about your role..."></textarea>
+            </div>
+            <div class="form-group">
+              <label class="form-label" for="pf-avatar">Profile Picture</label>
+              <input class="form-control" id="pf-avatar" type="file" accept="image/*">
+            </div>
+            <button type="submit" class="btn btn-primary" id="save-profile-btn">Save Profile</button>
+          </form>
+        </div>
+
+        <div class="card">
+          <h3 class="mb-3" style="font-size:1.05rem;">Change Password</h3>
+          <form id="password-form">
+            <div class="form-row">
+              <div class="form-group">
+                <label class="form-label" for="pw-current">Current Password</label>
+                <input class="form-control" id="pw-current" type="password" required>
+              </div>
+              <div class="form-group">
+                <label class="form-label" for="pw-new">New Password (min 6 chars)</label>
+                <input class="form-control" id="pw-new" type="password" minlength="6" required>
+              </div>
+            </div>
+            <button type="submit" class="btn btn-secondary">Update Password</button>
+          </form>
+        </div>
+      </div>
+    </main>
+  </div>
+
+  <script src="/socket.io/socket.io.js"></script>
+  <script src="/js/api.js"></script>
+  <script src="/js/layout.js"></script>
+  <script src="/js/profile.js"></script>
+</body>
+</html>

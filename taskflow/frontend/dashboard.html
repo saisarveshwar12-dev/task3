@@ -1,0 +1,101 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="UTF-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1.0">
+  <title>Dashboard — TaskFlow</title>
+  <link rel="stylesheet" href="/css/styles.css">
+</head>
+<body>
+  <div class="app-shell" id="app-shell">
+    <main class="content-wrapper" id="page-content">
+      <div class="flex items-center justify-between mb-4" style="flex-wrap:wrap;gap:12px;">
+        <div>
+          <h2 id="welcome-heading" style="font-size:1.5rem;font-weight:800;letter-spacing:-0.02em;">Welcome back</h2>
+          <p class="text-sm text-muted">Here's an overview of your projects, tasks, and team activity.</p>
+        </div>
+        <button class="btn btn-primary" id="quick-create-project-btn">+ New Project</button>
+      </div>
+
+      <section class="kpi-grid" id="kpi-grid">
+        <div class="kpi-card"><div class="kpi-label">Total Projects</div><div class="kpi-value" id="stat-total-projects">—</div></div>
+        <div class="kpi-card"><div class="kpi-label">Active Projects</div><div class="kpi-value" id="stat-active-projects" style="color:var(--primary);">—</div></div>
+        <div class="kpi-card"><div class="kpi-label">Completed Projects</div><div class="kpi-value" id="stat-completed-projects" style="color:var(--success);">—</div></div>
+        <div class="kpi-card"><div class="kpi-label">Assigned Tasks</div><div class="kpi-value" id="stat-assigned-tasks">—</div></div>
+        <div class="kpi-card"><div class="kpi-label">Pending Tasks</div><div class="kpi-value" id="stat-pending-tasks" style="color:var(--warning);">—</div></div>
+        <div class="kpi-card"><div class="kpi-label">Overdue Tasks</div><div class="kpi-value" id="stat-overdue-tasks" style="color:var(--danger);">—</div></div>
+      </section>
+
+      <section class="dashboard-grid">
+        <div class="card">
+          <div class="flex items-center justify-between mb-3">
+            <h3 style="font-size:1.05rem;">Upcoming Deadlines</h3>
+            <a href="/my-tasks.html" class="text-sm" style="color:var(--primary);font-weight:600;">View my tasks →</a>
+          </div>
+          <div id="upcoming-deadlines-list">
+            <div class="spinner"></div>
+          </div>
+        </div>
+
+        <div class="card">
+          <div class="flex items-center justify-between mb-3">
+            <h3 style="font-size:1.05rem;">Recent Activities</h3>
+            <a href="/projects.html" class="text-sm" style="color:var(--primary);font-weight:600;">All projects →</a>
+          </div>
+          <div id="recent-activities-list">
+            <div class="spinner"></div>
+          </div>
+        </div>
+      </section>
+    </main>
+  </div>
+
+  <!-- Quick Create Project Modal -->
+  <div class="modal-backdrop hidden" id="quick-project-modal">
+    <div class="modal">
+      <div class="modal-header">
+        <h3>Create New Project</h3>
+        <button class="btn btn-ghost btn-icon" id="close-quick-project-modal">✕</button>
+      </div>
+      <form id="quick-project-form">
+        <div class="modal-body">
+          <div class="form-group">
+            <label class="form-label" for="qp-name">Project Name *</label>
+            <input class="form-control" id="qp-name" required placeholder="e.g. Q1 Marketing Launch">
+          </div>
+          <div class="form-group">
+            <label class="form-label" for="qp-desc">Description</label>
+            <textarea class="form-control" id="qp-desc" placeholder="What is this project about?"></textarea>
+          </div>
+          <div class="form-row">
+            <div class="form-group">
+              <label class="form-label" for="qp-status">Status</label>
+              <select class="form-control" id="qp-status">
+                <option value="Active">Active</option>
+                <option value="Planning">Planning</option>
+                <option value="On Hold">On Hold</option>
+                <option value="Completed">Completed</option>
+              </select>
+            </div>
+            <div class="form-group">
+              <label class="form-label" for="qp-due">Deadline</label>
+              <input class="form-control" id="qp-due" type="date">
+            </div>
+          </div>
+        </div>
+        <div class="modal-footer">
+          <button type="button" class="btn btn-secondary" id="cancel-quick-project-modal">Cancel</button>
+          <button type="submit" class="btn btn-primary" id="save-quick-project-btn">Create Project</button>
+        </div>
+      </form>
+    </div>
+  </div>
+
+  <script src="https://cdn.jsdelivr.net/npm/dayjs@1/dayjs.min.js"></script>
+  <script src="https://cdn.jsdelivr.net/npm/dayjs@1/plugin/relativeTime.js"></script>
+  <script src="/socket.io/socket.io.js"></script>
+  <script src="/js/api.js"></script>
+  <script src="/js/layout.js"></script>
+  <script src="/js/dashboard.js"></script>
+</body>
+</html>

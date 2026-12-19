@@ -1,0 +1,120 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="UTF-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1.0">
+  <title>Projects — TaskFlow</title>
+  <link rel="stylesheet" href="/css/styles.css">
+</head>
+<body>
+  <div class="app-shell" id="app-shell">
+    <main class="content-wrapper" id="page-content">
+      <div class="board-toolbar">
+        <div class="board-filters">
+          <input class="form-control" id="project-search" placeholder="Search projects..." style="width:240px;">
+          <select class="form-control" id="project-status-filter" style="width:160px;">
+            <option value="">All Statuses</option>
+            <option value="Active">Active</option>
+            <option value="Planning">Planning</option>
+            <option value="On Hold">On Hold</option>
+            <option value="Completed">Completed</option>
+          </select>
+        </div>
+        <button class="btn btn-primary" id="new-project-btn">+ New Project</button>
+      </div>
+
+      <div id="projects-container" class="projects-grid">
+        <div class="spinner"></div>
+      </div>
+    </main>
+  </div>
+
+  <!-- Create / Edit Project Modal -->
+  <div class="modal-backdrop hidden" id="project-modal">
+    <div class="modal">
+      <div class="modal-header">
+        <h3 id="project-modal-title">Create Project</h3>
+        <button class="btn btn-ghost btn-icon" id="close-project-modal">✕</button>
+      </div>
+      <form id="project-form">
+        <input type="hidden" id="pm-id">
+        <div class="modal-body">
+          <div class="form-group">
+            <label class="form-label" for="pm-name">Project Name *</label>
+            <input class="form-control" id="pm-name" required placeholder="e.g. Website Redesign">
+          </div>
+          <div class="form-group">
+            <label class="form-label" for="pm-desc">Description</label>
+            <textarea class="form-control" id="pm-desc" placeholder="Describe goals and scope..."></textarea>
+          </div>
+          <div class="form-row">
+            <div class="form-group">
+              <label class="form-label" for="pm-status">Status</label>
+              <select class="form-control" id="pm-status">
+                <option value="Active">Active</option>
+                <option value="Planning">Planning</option>
+                <option value="On Hold">On Hold</option>
+                <option value="Completed">Completed</option>
+              </select>
+            </div>
+            <div class="form-group">
+              <label class="form-label" for="pm-color">Accent Color</label>
+              <input class="form-control" id="pm-color" type="color" value="#6366f1" style="height:40px;padding:4px;">
+            </div>
+          </div>
+          <div class="form-row">
+            <div class="form-group">
+              <label class="form-label" for="pm-start">Start Date</label>
+              <input class="form-control" id="pm-start" type="date">
+            </div>
+            <div class="form-group">
+              <label class="form-label" for="pm-due">Deadline</label>
+              <input class="form-control" id="pm-due" type="date">
+            </div>
+          </div>
+          <div class="form-group hidden" id="pm-owner-group">
+            <label class="form-label" for="pm-owner">Project Owner</label>
+            <select class="form-control" id="pm-owner"></select>
+          </div>
+        </div>
+        <div class="modal-footer">
+          <button type="button" class="btn btn-secondary" id="cancel-project-modal">Cancel</button>
+          <button type="submit" class="btn btn-primary" id="save-project-btn">Save Project</button>
+        </div>
+      </form>
+    </div>
+  </div>
+
+  <!-- Team Members Modal -->
+  <div class="modal-backdrop hidden" id="members-modal">
+    <div class="modal">
+      <div class="modal-header">
+        <h3 id="members-modal-title">Manage Team Members</h3>
+        <button class="btn btn-ghost btn-icon" id="close-members-modal">✕</button>
+      </div>
+      <div class="modal-body">
+        <div id="add-member-section" class="mb-4">
+          <label class="form-label" for="member-search-input">Add Team Member (Search by name, username, or email)</label>
+          <div class="flex gap-2 mt-2">
+            <input class="form-control" id="member-search-input" placeholder="Type to search users...">
+            <button type="button" class="btn btn-secondary" id="member-search-btn">Search</button>
+          </div>
+          <div id="member-search-results" class="mt-2"></div>
+        </div>
+        <h4 class="text-sm fw-600 mb-2">Current Members</h4>
+        <div id="current-members-list"></div>
+      </div>
+      <div class="modal-footer">
+        <button type="button" class="btn btn-secondary" id="done-members-modal">Done</button>
+      </div>
+    </div>
+  </div>
+
+  <script src="https://cdn.jsdelivr.net/npm/dayjs@1/dayjs.min.js"></script>
+  <script src="https://cdn.jsdelivr.net/npm/dayjs@1/plugin/relativeTime.js"></script>
+  <script src="/socket.io/socket.io.js"></script>
+  <script src="/js/api.js"></script>
+  <script src="/js/layout.js"></script>
+  <script src="/js/projects.js"></script>
+</body>
+</html>

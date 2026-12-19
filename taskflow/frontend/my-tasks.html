@@ -1,0 +1,47 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="UTF-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1.0">
+  <title>My Tasks — TaskFlow</title>
+  <link rel="stylesheet" href="/css/styles.css">
+</head>
+<body>
+  <div class="app-shell" id="app-shell">
+    <main class="content-wrapper" id="page-content">
+      <div class="board-toolbar">
+        <div class="board-filters">
+          <input class="form-control" id="mt-search" placeholder="Search my tasks..." style="width:230px;">
+          <select class="form-control" id="mt-status-filter" style="width:160px;">
+            <option value="">All Statuses</option>
+            <option value="To Do">To Do</option>
+            <option value="In Progress">In Progress</option>
+            <option value="Review">Review</option>
+            <option value="Done">Done</option>
+            <option value="overdue">Overdue Only</option>
+          </select>
+          <select class="form-control" id="mt-priority-filter" style="width:160px;">
+            <option value="">All Priorities</option>
+            <option value="Urgent">Urgent</option>
+            <option value="High">High</option>
+            <option value="Medium">Medium</option>
+            <option value="Low">Low</option>
+          </select>
+        </div>
+        <span class="text-sm text-muted" id="mt-count"></span>
+      </div>
+
+      <div id="my-tasks-list" class="flex" style="flex-direction:column;gap:12px;">
+        <div class="spinner"></div>
+      </div>
+    </main>
+  </div>
+
+  <script src="https://cdn.jsdelivr.net/npm/dayjs@1/dayjs.min.js"></script>
+  <script src="https://cdn.jsdelivr.net/npm/dayjs@1/plugin/relativeTime.js"></script>
+  <script src="/socket.io/socket.io.js"></script>
+  <script src="/js/api.js"></script>
+  <script src="/js/layout.js"></script>
+  <script src="/js/my-tasks.js"></script>
+</body>
+</html>

@@ -1,0 +1,60 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="UTF-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1.0">
+  <title>Create Account — TaskFlow</title>
+  <link rel="stylesheet" href="/css/styles.css">
+</head>
+<body class="auth-page">
+  <div class="auth-card">
+    <div class="flex items-center justify-between mb-4">
+      <a href="/index.html" class="flex items-center gap-2" style="font-weight:800;font-size:1.2rem;">
+        <span class="brand-logo">TF</span>
+        <span>TaskFlow</span>
+      </a>
+      <button type="button" class="btn btn-secondary btn-icon" id="auth-theme-btn" title="Toggle Theme">🌙</button>
+    </div>
+
+    <h2 style="font-size:1.4rem;margin-bottom:4px;">Create your account</h2>
+    <p class="text-sm text-muted mb-4">Collaborate on projects and tasks in seconds.</p>
+
+    <div id="auth-error" class="alert alert-danger hidden"></div>
+
+    <form id="register-form">
+      <div class="form-group">
+        <label class="form-label" for="name">Full Name</label>
+        <input class="form-control" id="name" type="text" placeholder="Jordan Taylor" required>
+      </div>
+      <div class="form-row">
+        <div class="form-group">
+          <label class="form-label" for="username">Username</label>
+          <input class="form-control" id="username" type="text" placeholder="jordant" required>
+        </div>
+        <div class="form-group">
+          <label class="form-label" for="jobTitle">Role / Title</label>
+          <input class="form-control" id="jobTitle" type="text" placeholder="Developer">
+        </div>
+      </div>
+      <div class="form-group">
+        <label class="form-label" for="email">Email Address</label>
+        <input class="form-control" id="email" type="email" placeholder="jordan@company.com" required>
+      </div>
+      <div class="form-group">
+        <label class="form-label" for="password">Password (min 6 characters)</label>
+        <input class="form-control" id="password" type="password" placeholder="••••••••" minlength="6" required>
+      </div>
+      <button type="submit" class="btn btn-primary" style="width:100%;padding:11px;" id="register-submit-btn">
+        Create Account
+      </button>
+    </form>
+
+    <p class="text-sm text-muted mt-4" style="text-align:center;">
+      Already have an account? <a href="/login.html" style="color:var(--primary);font-weight:600;">Sign in</a>
+    </p>
+  </div>
+
+  <script src="/js/api.js"></script>
+  <script src="/js/auth.js"></script>
+</body>
+</html>

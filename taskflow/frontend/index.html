@@ -1,0 +1,77 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="UTF-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1.0">
+  <title>TaskFlow — Collaborative Project Management</title>
+  <link rel="stylesheet" href="/css/styles.css">
+</head>
+<body>
+  <header class="landing-nav">
+    <div class="flex items-center gap-2" style="font-weight:800;font-size:1.25rem;">
+      <span class="brand-logo">TF</span>
+      <span>TaskFlow</span>
+    </div>
+    <div class="flex items-center gap-2">
+      <button class="btn btn-secondary btn-icon" id="landing-theme-btn" title="Toggle Theme">🌙</button>
+      <a href="/login.html" class="btn btn-ghost" id="nav-login-link">Sign In</a>
+      <a href="/register.html" class="btn btn-primary" id="nav-register-link">Get Started Free</a>
+      <a href="/dashboard.html" class="btn btn-primary hidden" id="nav-dashboard-link">Open Dashboard →</a>
+    </div>
+  </header>
+
+  <main>
+    <section class="hero">
+      <span class="badge badge-primary mb-3">Real-Time Team Collaboration</span>
+      <h1>Ship projects faster with calm, structured Kanban boards.</h1>
+      <p>
+        TaskFlow brings your team's projects, tasks, assignments, comments, and live Socket.IO updates into one fast workspace—built for modern engineering and product teams.
+      </p>
+      <div class="flex items-center justify-between" style="justify-content:center;gap:12px;flex-wrap:wrap;">
+        <a href="/register.html" class="btn btn-primary" style="padding:12px 24px;font-size:1rem;">Start a Workspace</a>
+        <a href="/login.html" class="btn btn-secondary" style="padding:12px 24px;font-size:1rem;">Sign In to TaskFlow</a>
+      </div>
+    </section>
+
+    <section class="features-grid">
+      <div class="card card-hover">
+        <div style="font-size:1.6rem;margin-bottom:10px;">📋</div>
+        <h3 style="margin-bottom:6px;">Drag & Drop Kanban</h3>
+        <p class="text-sm text-muted">Organize work across To Do, In Progress, Review, and Done—plus custom columns, priority filters, and instant search.</p>
+      </div>
+      <div class="card card-hover">
+        <div style="font-size:1.6rem;margin-bottom:10px;">⚡</div>
+        <h3 style="margin-bottom:6px;">Real-Time Socket.IO</h3>
+        <p class="text-sm text-muted">See task movements, new comments, assignments, and notifications appear live across every team member's screen.</p>
+      </div>
+      <div class="card card-hover">
+        <div style="font-size:1.6rem;margin-bottom:10px;">🔒</div>
+        <h3 style="margin-bottom:6px;">Role & Project Security</h3>
+        <p class="text-sm text-muted">JWT authentication, bcrypt password hashing, and strict project membership authorization on REST & WebSocket rooms.</p>
+      </div>
+      <div class="card card-hover">
+        <div style="font-size:1.6rem;margin-bottom:10px;">💬</div>
+        <h3 style="margin-bottom:6px;">Threaded Collaboration</h3>
+        <p class="text-sm text-muted">Discuss tasks with inline comments, edit history preservation, file attachments, and smart deadline alerts.</p>
+      </div>
+    </section>
+  </main>
+
+  <script src="/js/api.js"></script>
+  <script>
+    const { getToken, toggleTheme } = window.TaskFlow;
+    const themeBtn = document.getElementById('landing-theme-btn');
+    themeBtn.textContent = document.documentElement.getAttribute('data-theme') === 'dark' ? '☀️' : '🌙';
+    themeBtn.addEventListener('click', () => {
+      const next = toggleTheme();
+      themeBtn.textContent = next === 'dark' ? '☀️' : '🌙';
+    });
+
+    if (getToken()) {
+      document.getElementById('nav-login-link').classList.add('hidden');
+      document.getElementById('nav-register-link').classList.add('hidden');
+      document.getElementById('nav-dashboard-link').classList.remove('hidden');
+    }
+  </script>
+</body>
+</html>
